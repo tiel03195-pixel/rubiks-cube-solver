@@ -56,6 +56,17 @@ ids.forEach((id, idx) => {
         }
       }
     }
+    if (best === null && left > 0) {
+      // No viewpoint produced a solution inside its slice (not expected for
+      // scrambles of this size): give the dealt cube the whole remainder
+      // before conceding the instance.
+      const found = solveCube(cube, left);
+      left -= found.nodes;
+      if (found.moves !== null) {
+        const cand = mergeMoves(found.moves);
+        if (cube.clone().apply(cand).isSolved()) best = cand;
+      }
+    }
     pool -= share - left;
   }
   if (best === null || !cube.clone().apply(best).isSolved()) {
